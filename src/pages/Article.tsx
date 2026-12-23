@@ -1,11 +1,14 @@
 import { Link, useParams } from 'react-router-dom';
-import { getWriting, writings, formatDate } from '../content/writings';
+import { formatDate } from '../content/writings';
+import { usePosts, PostsStatus } from '../lib/posts';
 import { Markdown } from '../components/Markdown';
 import { NotFound } from './NotFound';
 
 export function Article() {
   const { slug = '' } = useParams();
-  const w = getWriting(slug);
+  const { writings, status } = usePosts();
+  if (status !== 'ready') return <div className="article"><PostsStatus status={status} /></div>;
+  const w = writings.find((x) => x.slug === slug);
   if (!w) return <NotFound />;
   const idx = writings.indexOf(w);
   const newer = writings[idx - 1];

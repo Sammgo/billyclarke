@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { writings, formatDate } from '../content/writings';
+import { formatDate } from '../content/writings';
+import { usePosts, PostsStatus } from '../lib/posts';
 import { Reveal } from '../components/Reveal';
 
 export function Writings() {
-  const categories = useMemo(() => ['All', ...Array.from(new Set(writings.map((w) => w.category)))], []);
+  const { writings, status } = usePosts();
+  const categories = useMemo(() => ['All', ...Array.from(new Set(writings.map((w) => w.category)))], [writings]);
   const [cat, setCat] = useState('All');
   const list = cat === 'All' ? writings : writings.filter((w) => w.category === cat);
 
@@ -25,6 +27,7 @@ export function Writings() {
         )}
       </header>
 
+      <PostsStatus status={status} />
       <ol className="index index--full">
         {list.map((w, i) => (
           <Reveal as="li" key={w.slug} delay={Math.min(i, 6) * 70}>

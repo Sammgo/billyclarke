@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
-import { writings, formatDate } from '../content/writings';
+import { formatDate } from '../content/writings';
+import { usePosts, PostsStatus } from '../lib/posts';
 import { photos } from '../content/photos';
 import { PhotoFrame } from '../components/PhotoFrame';
 import { Reveal } from '../components/Reveal';
 
 export function Home() {
+  const { writings, status } = usePosts();
   const recent = writings.slice(0, 3);
   const selected = photos.slice(0, 3);
   return (
@@ -26,6 +28,7 @@ export function Home() {
           <h2 className="eyebrow">Recent writing</h2>
           <Link to="/writings" className="more">All writings →</Link>
         </div>
+        <PostsStatus status={status} />
         <ol className="index">
           {recent.map((w, i) => (
             <Reveal as="li" key={w.slug} delay={i * 90}>

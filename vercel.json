@@ -1,1 +1,9 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "functions": {
+    "api/index.ts": { "includeFiles": "src/content/writings/**" }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api?path=:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
