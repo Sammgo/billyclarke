@@ -50,3 +50,4 @@ Then delete the `auth:password` key in the Upstash console. That key overrides t
 3. Redeploy. The API in `api/index.ts` is served at `/api/*`. `vercel.json` handles routing.
 
 The admin features need the serverless API, so static hosts such as Netlify are no longer enough.
+# billyclarke
